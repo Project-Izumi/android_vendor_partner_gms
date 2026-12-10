@@ -1,0 +1,4 @@
+*.apk
+*.apk.download
+.verifier/
+verification.json

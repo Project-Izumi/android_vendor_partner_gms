@@ -1,0 +1,23 @@
+[
+  {
+    "component": "GmsCore",
+    "url": "https://github.com/microg/GMSCore/releases/download/v0.3.18.252432/com.google.android.gms-252432036.apk",
+    "sha256": "1094fa60ace2367ac52bd08d1bd4f33fa8144ba930e355121b28234b8ebbf382",
+    "certificate_sha256": "9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165",
+    "verification": "Verified APK signature; certificate SHA-256: 9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165\n"
+  },
+  {
+    "component": "FakeStore",
+    "url": "https://github.com/microg/GMSCore/releases/download/v0.3.18.252432/com.android.vending-84022636.apk",
+    "sha256": "3f1bde2f72bca746fbb53b61a32c2a85fcb026f886ee96d6fe9a05de9a6c6d5b",
+    "certificate_sha256": "9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165",
+    "verification": "Verified APK signature; certificate SHA-256: 9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165\n"
+  },
+  {
+    "component": "GsfProxy",
+    "url": "https://github.com/microg/android_packages_apps_GsfProxy/releases/download/v0.1.0/GsfProxy.apk",
+    "sha256": "86891b174301f06a1c84187b545a0a2a57044c6b768f3e84e865908743349692",
+    "certificate_sha256": "9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165",
+    "verification": "Verified APK signature; certificate SHA-256: 9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165\n"
+  }
+]
