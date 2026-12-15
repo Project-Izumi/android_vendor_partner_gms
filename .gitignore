@@ -2,3 +2,4 @@
 *.apk.download
 .verifier/
 verification.json
+GmsCore/native/

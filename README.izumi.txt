@@ -25,3 +25,9 @@ Negative checks rejected modified APK data and an incorrect signer certificate.
 Sourcing build/envsetup.sh does not download apps. APK binaries are ignored by
 Git and retain their upstream signing certificates. Runtime microG self-check,
 location, push messaging and app compatibility require later device tests.
+
+GmsCore and FakeStore must remain byte-identical to the upstream APKs.
+The fetch tool prepares the compressed GmsCore JNI libraries under the
+ignored GmsCore/native directory after verifying the APK signer and hash.
+The build installs the native libraries beside GmsCore for the target ABI.
+Rerun the fetch tool after updating this checkout, even with cached APKs.

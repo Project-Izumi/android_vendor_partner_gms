@@ -2,6 +2,7 @@
 """Acquire hash-pinned microG and store APKs and verify signatures for Android 11."""
 import argparse
 import hashlib
+import zipfile
 import json
 from pathlib import Path
 import subprocess
@@ -37,6 +38,16 @@ for item in json.loads((vendor / 'assets.lock.json').read_text()):
                             check=True, text=True, capture_output=True)
     if candidate != target:
         candidate.replace(target)
+    if name == 'GmsCore':
+        # Only extract the selected ABIs from the hash- and signer-verified APK.
+        with zipfile.ZipFile(target) as apk:
+            for abi in ('arm64-v8a', 'armeabi-v7a'):
+                directory = target.parent / 'native' / abi
+                directory.mkdir(parents=True, exist_ok=True)
+                for member in apk.namelist():
+                    path = Path(member)
+                    if path.parent == Path('lib') / abi and path.suffix == '.so':
+                        (directory / path.name).write_bytes(apk.read(member))
     results.append(dict(component=name, sha256=item['sha256'], verification=result.stdout))
     print(name + ': hash and signature verified', flush=True)
 (vendor / 'verification.json').write_text(json.dumps(results, indent=2) + '\n')

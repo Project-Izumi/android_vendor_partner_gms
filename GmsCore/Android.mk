@@ -39,6 +39,12 @@ LOCAL_PRODUCT_MODULE := true
 LOCAL_PRIVILEGED_MODULE := true
 LOCAL_MODULE_SUFFIX := $(COMMON_ANDROID_PACKAGE_SUFFIX)
 LOCAL_CERTIFICATE := PRESIGNED
+# Repacking a presigned APK removes its v2/v3 signature block.
+LOCAL_REPLACE_PREBUILT_APK_INSTALLED := $(LOCAL_PATH)/$(LOCAL_SRC_FILES)
+LOCAL_DEX_PREOPT := false
+# The upstream APK compresses JNI libraries. Install them next to the APK.
+LOCAL_PREBUILT_JNI_LIBS_arm64 := $(addprefix native/arm64-v8a/,libc++_shared.so libconscrypt_gmscore_jni.so libcronet.102.0.5005.125.so libimage_processing_util_jni.so libmapbox-gl.so libopencv_java4.so)
+LOCAL_PREBUILT_JNI_LIBS_arm := $(addprefix native/armeabi-v7a/,libc++_shared.so libconscrypt_gmscore_jni.so libcronet.102.0.5005.125.so libimage_processing_util_jni.so libmapbox-gl.so libopencv_java4.so)
 LOCAL_OVERRIDES_PACKAGES := com.qualcomm.location
 LOCAL_REQUIRED_MODULES := privapp-permissions-com.google.android.gms.xml default-permissions-com.google.android.gms.xml sysconfig-com.google.android.gms.xml microg.xml
 # these lines will break builds before 19.1 so make them conditional
