@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Acquire hash-pinned microG APKs and verify signatures for Android 11."""
+"""Acquire hash-pinned microG and store APKs and verify signatures for Android 11."""
 import argparse
 import hashlib
 import json
@@ -20,7 +20,7 @@ subprocess.run([str(java.with_name('javac')), '-cp', str(jar), '-d', str(classes
 results = []
 for item in json.loads((vendor / 'assets.lock.json').read_text()):
     name = item['component']
-    if name not in ('GmsCore', 'GsfProxy', 'FakeStore'):
+    if name not in ('GmsCore', 'GsfProxy', 'FakeStore', 'FDroid', 'IzumiAuroraStore'):
         raise ValueError('Unexpected component in lockfile')
     target = vendor / name / (name + '.apk')
     temporary = target.with_suffix('.apk.download')

@@ -19,5 +19,23 @@
     "sha256": "86891b174301f06a1c84187b545a0a2a57044c6b768f3e84e865908743349692",
     "certificate_sha256": "9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165",
     "verification": "Verified APK signature; certificate SHA-256: 9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165\n"
+  },
+  {
+    "component": "FDroid",
+    "url": "https://f-droid.org/repo/org.fdroid.fdroid_2000053.apk",
+    "sha256": "dac55a0d17b1edf7e7286b48cfbd70c7c52fbb32a00af062c68830a437c47959",
+    "certificate_sha256": "43238d512c1e5eb2d6569f4a3afbf5523418b82e0a3ed1552770abb9a9c9ccab",
+    "version": "2.0.3",
+    "license": "GPL-3.0-or-later",
+    "source": "https://gitlab.com/fdroid/fdroidclient"
+  },
+  {
+    "component": "IzumiAuroraStore",
+    "url": "https://f-droid.org/repo/com.aurora.store_76.apk",
+    "sha256": "fd9c75d90d0f4a7c132b9b4a5a2cf1992a45e03b8d8ff988b7dcfbc0db2c4d11",
+    "certificate_sha256": "5c83c7672b929955dc0a1db89a5e6ae4389e2eae7ec939956041694e5815f532",
+    "version": "4.8.4",
+    "license": "GPL-3.0-or-later",
+    "source": "https://gitlab.com/AuroraOSS/AuroraStore"
   }
 ]
