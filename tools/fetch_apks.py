@@ -23,7 +23,7 @@ for item in json.loads((vendor / 'assets.lock.json').read_text()):
     name = item['component']
     if name not in ('GmsCore', 'GsfProxy', 'FakeStore', 'FDroid', 'IzumiAuroraStore'):
         raise ValueError('Unexpected component in lockfile')
-    target = vendor / name / (name + '.apk')
+    target = vendor / 'prebuilts' / name / (name + '.apk')
     temporary = target.with_suffix('.apk.download')
     if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == item['sha256']:
         candidate = target

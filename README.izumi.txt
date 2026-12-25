@@ -19,6 +19,11 @@ The application digests, upstream download URLs and certificate fingerprints
 are in assets.lock.json. The native libraries are byte-for-byte copies of
 the corresponding APK entries.
 
-When updating these components, maintainers can run tools/fetch_apks.py
-from the Android checkout with --android-root . to verify the inputs before
-committing updated LFS objects and lockfile.
+For an app update, edit assets.lock.json in this repository and update
+the verified APK in vendor/partner_gms/prebuilts (the separate LFS
+repository). For GmsCore also refresh GmsCore/native from the APK's
+lib entries for armeabi-v7a and arm64-v8a. The module paths in this
+repository are symlinks to those prebuilts. Check the new APK hash and
+signer against the upstream release, then publish both revisions and pin
+them in ocean.xml. tools/fetch_apks.py --android-root . automates the
+download and verification for maintainers who choose to use it.
