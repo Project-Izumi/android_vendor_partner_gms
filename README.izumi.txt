@@ -13,21 +13,12 @@ repositories, APK URLs and signer fingerprints. Pins were checked against
 the F-Droid signed entry.jar and index-v2.json on 2026-12-12.
 Index SHA-256 8ea98bbafaa85778c6e37c24149830a19a31d38cb6cc2bca03a7cb5ddb164bcf
 
-Before building, run from the Android tree:
-python3 vendor/partner_gms/tools/fetch_apks.py --android-root .
+Build from a checkout initialized with repo init --git-lfs. repo sync
+retrieves the original signed APKs and both sets of GmsCore JNI libraries.
+The application digests, upstream download URLs and certificate fingerprints
+are in assets.lock.json. The native libraries are byte-for-byte copies of
+the corresponding APK entries.
 
-APK URLs, SHA-256 hashes and signer certificates are pinned in assets.lock.json.
-Preparation requires both the exact content hash and successful apksig
-verification. The thin Java wrapper avoids Android 11 apksigner's CLI null
-source-stamp crash; it never treats a failed signature as successful.
-Negative checks rejected modified APK data and an incorrect signer certificate.
-
-Sourcing build/envsetup.sh does not download apps. APK binaries are ignored by
-Git and retain their upstream signing certificates. Runtime microG self-check,
-location, push messaging and app compatibility require later device tests.
-
-GmsCore and FakeStore must remain byte-identical to the upstream APKs.
-The fetch tool prepares the compressed GmsCore JNI libraries under the
-ignored GmsCore/native directory after verifying the APK signer and hash.
-The build installs the native libraries beside GmsCore for the target ABI.
-Rerun the fetch tool after updating this checkout, even with cached APKs.
+When updating these components, maintainers can run tools/fetch_apks.py
+from the Android checkout with --android-root . to verify the inputs before
+committing updated LFS objects and lockfile.
